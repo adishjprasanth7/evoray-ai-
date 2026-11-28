@@ -1,0 +1,17 @@
+{
+  "name": "evoray-ai",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Evoray AI (游玩计划AI) — AI-powered personalized, budget-aware travel planner Anna App.",
+  "type": "module",
+  "scripts": {
+    "dev": "anna-app dev",
+    "validate": "anna-app validate --strict",
+    "test": "vitest run",
+    "preview": "npx serve bundle -l 4173"
+  },
+  "devDependencies": {
+    "@anna-ai/cli": "^0.1.68",
+    "vitest": "^2.1.0"
+  }
+}

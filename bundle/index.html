@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Evoray AI · 游玩计划AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar__inner">
+          <div class="brand" id="brand-home" role="button" tabindex="0">
+            <img class="brand__logo" src="assets/icon.svg" alt="" width="36" height="36" />
+            <div class="brand__text">
+              <span class="brand__title" data-i18n="appTitle">Evoray AI</span>
+              <span class="brand__sub" data-i18n="appSubtitle">游玩计划AI</span>
+            </div>
+          </div>
+
+<head>
+  <meta charset="UTF-8" />
+  <title>游玩计划AI · TripCraft AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand" id="brand-home" role="button" tabindex="0">
+          <img class="brand__logo" src="assets/icon.svg" alt="" width="36" height="36" />
+          <div class="brand__text">
+            <span class="brand__title" data-i18n="appTitle">游玩计划AI</span>
+            <span class="brand__sub" data-i18n="appSubtitle">TripCraft AI</span>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <button class="nav-pill is-active" data-nav="discover" type="button" data-i18n="navDiscover">发现</button>
+          <button class="nav-pill" data-nav="planner" type="button" data-i18n="navPlanner">AI 规划</button>
+          <button class="nav-pill" data-nav="itinerary" type="button" data-i18n="navItinerary">行程</button>
+          <button class="nav-pill" data-nav="saved" type="button" data-i18n="navSaved">已保存</button>
+        </nav>
+
+        <div class="topbar__actions">
+          <span class="conn-pill" id="conn-pill" title="Connection status">
+            <span class="conn-dot" id="conn-dot"></span>
+            <span class="conn-text" id="conn-text">独立预览模式</span>
+          </span>
+          <button class="btn-lang" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-wrap">
+      <!-- Honest LLM Status Banner (shown when Anna LLM is unavailable) -->
+      <div class="alert-banner alert-banner--info" id="llm-banner" hidden>
+        <div class="alert-banner__icon">ℹ️</div>
+        <div class="alert-banner__body">
+          <strong id="llm-banner-title"></strong>
+          <p id="llm-banner-desc"></p>
+        </div>
+      </div>
+
+      <!-- VIEW 1: DISCOVER / HOME -->
+      <section class="view is-active" id="view-discover">
+        <div class="hero-card">
+          <div class="hero-card__content">
+            <span class="badge-pill" data-i18n="heroBadge">Anna AI OS 智能旅行助手</span>
+            <h1 data-i18n="heroTitle">把灵感变成可执行的中国旅行计划</h1>
+            <p class="hero-card__sub" data-i18n="heroSubtitle"></p>
+            <div class="hero-card__cta">
+              <button class="btn btn--primary" id="hero-start-btn" type="button" data-i18n="heroCtaPrimary">开始 AI
+                规划行程</button>
+              <button class="btn btn--secondary" id="hero-saved-btn" type="button"
+                data-i18n="heroCtaSecondary">查看已保存行程</button>
+            </div>
+          </div>
+          <div class="hero-card__stats">
+            <div class="stat-chip">
+              <span class="stat-chip__num">8+</span>
+              <span class="stat-chip__label" data-i18n="popularDestinationsTitle">热门中国目的地</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-chip__num">RMB ¥</span>
+              <span class="stat-chip__label" data-i18n="budgetBadgeEstimate">预估费用 · 非实时核价</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="disclaimer-note" data-i18n="estimateDisclaimer"></p>
+
+        <!-- Popular Destinations -->
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="popularDestinationsTitle">热门中国目的地</h2>
+            <p class="muted" data-i18n="popularDestinationsSubtitle"></p>
+          </div>
+          <button class="btn btn--ghost btn--sm" id="quick-create-btn" type="button"
+            data-i18n="quickCreateBtn">快速创建行程</button>
+        </div>
+        <div class="dest-grid" id="dest-grid"></div>
+
+        <!-- Inspiration -->
+        <div class="section-head">
+          <h2 data-i18n="inspirationTitle">旅行灵感与推荐风格</h2>
+        </div>
+        <div class="insp-grid" id="insp-grid"></div>
+
+        <!-- Recent Trips -->
+        <div class="section-head">
+          <h2 data-i18n="recentTripsTitle">最近规划的行程</h2>
+        </div>
+        <div class="recent-list" id="recent-list"></div>
+      </section>
+
+      <!-- VIEW 2: AI TRIP GENERATOR -->
+      <section class="view" id="view-planner">
+        <div class="card form-card">
+          <div class="card__header">
+            <h1 data-i18n="plannerTitle">AI 行程生成器</h1>
+            <p class="muted" data-i18n="plannerSubtitle"></p>
+          </div>
+
+          <form id="planner-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-dest" data-i18n="labelDestination">目的地 *</label>
+                <input id="f-dest" name="destination" type="text" list="dest-datalist" required />
+                <datalist id="dest-datalist"></datalist>
+                <span class="field-error" id="err-destination"></span>
+              </div>
+
+              <div class="field">
+                <label for="f-origin" data-i18n="labelOrigin">出发城市（选填）</label>
+                <input id="f-origin" name="origin" type="text" />
+              </div>
+
+              <div class="field">
+                <label for="f-start" data-i18n="labelStartDate">出发日期 *</label>
+                <input id="f-start" name="startDate" type="date" required />
+                <span class="field-error" id="err-startDate"></span>
+              </div>
+
+              <div class="field">
+                <label for="f-end" data-i18n="labelEndDate">返程日期 *</label>
+                <input id="f-end" name="endDate" type="date" required />
+                <span class="field-error" id="err-endDate"></span>
+              </div>
+
+              <div class="field">
+                <label for="f-travelers" data-i18n="labelTravelers">同行人数 *</label>
+                <input id="f-travelers" name="travelers" type="number" min="1" max="30" value="2" required />
+                <span class="field-error" id="err-travelers"></span>
+              </div>
+
+              <div class="field">
+                <label for="f-budget" data-i18n="labelBudget">预算金额（人民币 RMB）*</label>
+                <div class="budget-input-row">
+                  <input id="f-budget" name="budget" type="number" min="100" step="100" value="4000" required />
+                  <select id="f-budget-type" name="budgetType" aria-label="Budget Type">
+                    <option value="total" data-i18n="budgetTypeTotal">总预算</option>
+                    <option value="per_person" data-i18n="budgetTypePerPerson">人均预算</option>
+                  </select>
+                </div>
+                <span class="field-error" id="err-budget"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label data-i18n="labelStyles">旅行风格（可多选）*</label>
+              <div class="chip-group" id="style-chips"></div>
+              <span class="field-error" id="err-styles"></span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-pace" data-i18n="labelPace">行程节奏</label>
+                <select id="f-pace" name="pace">
+                  <option value="relaxed" data-i18n="paceRelaxed">悠闲慢游</option>
+                  <option value="balanced" selected data-i18n="paceBalanced">张弛有度</option>
+                  <option value="packed" data-i18n="pacePacked">充实暴走</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-transport" data-i18n="labelTransport">交通偏好</label>
+                <select id="f-transport" name="transport">
+                  <option value="transit" data-i18n="transportTransit">地铁 / 公交为主</option>
+                  <option value="mixed" selected data-i18n="transportMixed">高铁 + 公共交通 + 打车</option>
+                  <option value="taxi" data-i18n="transportTaxi">打车 / 网约车为主</option>
+                  <option value="self_drive" data-i18n="transportSelfDrive">自驾 / 包车</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-accommodation" data-i18n="labelAccommodation">住宿偏好（选填）</label>
+                <input id="f-accommodation" name="accommodation" type="text" />
+              </div>
+
+              <div class="field">
+                <label for="f-weather" data-i18n="labelWeatherNote">已知天气信息（选填，用于行李清单）</label>
+                <input id="f-weather" name="weatherNote" type="text" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-interests" data-i18n="labelInterests">特别兴趣 / 必去心愿（选填）</label>
+              <textarea id="f-interests" name="interests" rows="2"></textarea>
+            </div>
+
+            <div class="form-error-banner" id="planner-api-error" hidden></div>
+
+            <div class="form-actions">
+              <button class="btn btn--primary btn--lg" id="generate-btn" type="submit" data-i18n="generateBtn">生成 AI
+                旅行计划</button>
+            </div>
+          </form>
+
+          <!-- Skeleton Loading State -->
+          <div class="skeleton-box" id="planner-skeleton" hidden>
+            <div class="spinner-row">
+              <span class="spinner"></span>
+              <div>
+                <strong data-i18n="generatingTitle"></strong>
+                <p class="muted" data-i18n="generatingSubtitle"></p>
+              </div>
+            </div>
+            <div class="skel-line skel-line--lg"></div>
+            <div class="skel-line"></div>
+            <div class="skel-line skel-line--sm"></div>
+            <div class="skel-grid">
+              <div class="skel-card"></div>
+              <div class="skel-card"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: ITINERARY, BUDGET, AI CHAT & PACKING -->
+      <section class="view" id="view-itinerary">
+        <!-- Empty state -->
+        <div class="empty-card card" id="itinerary-empty">
+          <div class="empty-icon">🗺️</div>
+          <h2 data-i18n="itineraryEmptyTitle">还没有当前行程</h2>
+          <p class="muted" data-i18n="itineraryEmptyDesc"></p>
+          <button class="btn btn--primary" id="empty-go-planner" type="button" data-i18n="goToPlanner">去规划行程</button>
+        </div>
+
+        <!-- Active itinerary workspace -->
+        <div id="itinerary-workspace" hidden>
+          <div class="card trip-header-card">
+            <div class="trip-header-top">
+              <div>
+                <h1 id="trip-title-display"></h1>
+                <p class="muted" id="trip-meta-display"></p>
+              </div>
+              <div class="trip-header-actions">
+                <button class="btn btn--primary btn--sm" id="save-trip-btn" type="button"
+                  data-i18n="saveTripBtn">保存行程</button>
+                <button class="btn btn--secondary btn--sm" id="share-trip-btn" type="button"
+                  data-i18n="shareTripBtn">分享行程</button>
+                <button class="btn btn--ghost btn--sm" id="edit-toggle-btn" type="button"
+                  data-i18n="editModeBtn">编辑行程</button>
+                <button class="btn btn--ghost btn--sm" id="regen-trip-btn" type="button"
+                  data-i18n="regenerateBtn">重新规划</button>
+              </div>
+            </div>
+            <p class="trip-summary-text" id="trip-summary-display"></p>
+            <p class="disclaimer-note" data-i18n="estimateDisclaimer"></p>
+          </div>
+
+          <div class="workspace-grid">
+            <!-- Left Column: Day-by-Day Itinerary + AI Chat -->
+            <div class="workspace-main">
+              <div id="days-container"></div>
+
+              <!-- AI Trip Chat -->
+              <div class="card chat-card">
+                <div class="card__header">
+                  <h2 data-i18n="chatTitle">AI 行程微调助手</h2>
+                  <p class="muted" data-i18n="chatSubtitle"></p>
+                </div>
+                <div class="chat-chips" id="chat-chips"></div>
+                <div class="chat-history" id="chat-history"></div>
+                <div class="chat-input-row">
+                  <input id="chat-input" type="text" />
+                  <button class="btn btn--primary" id="chat-send-btn" type="button"
+                    data-i18n="chatSendBtn">发送修改</button>
+                </div>
+                <div class="form-error-banner" id="chat-error" hidden></div>
+              </div>
+            </div>
+
+            <!-- Right Column: Budget Breakdown + Smart Packing List -->
+            <aside class="workspace-side">
+              <!-- Budget Card -->
+              <div class="card budget-card">
+                <div class="budget-card__head">
+                  <h2 data-i18n="budgetTitle">预算明细（AI 预估）</h2>
+                  <span class="badge-soft" data-i18n="budgetBadgeEstimate">预估费用</span>
+                </div>
+                <div class="budget-kpis" id="budget-kpis"></div>
+                <div class="budget-alert" id="budget-alert"></div>
+                <div class="budget-bars" id="budget-bars"></div>
+              </div>
+
+              <!-- Packing List Card -->
+              <div class="card packing-card">
+                <div class="packing-card__head">
+                  <div>
+                    <h2 data-i18n="packingTitle">智能行李清单</h2>
+                    <p class="muted small" id="packing-progress-text"></p>
+                  </div>
+                  <button class="btn btn--ghost btn--sm" id="packing-regen-btn" type="button"
+                    data-i18n="packingRegenBtn">刷新清单</button>
+                </div>
+                <p class="disclaimer-note small" data-i18n="weatherDisclaimer"></p>
+                <div class="packing-add-row">
+                  <input id="packing-add-input" type="text" />
+                  <button class="btn btn--secondary btn--sm" id="packing-add-btn" type="button"
+                    data-i18n="packingAddBtn">添加</button>
+                </div>
+                <div class="packing-groups" id="packing-groups"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: SAVED TRIPS -->
+      <section class="view" id="view-saved">
+        <div class="card">
+          <div class="saved-head">
+            <div>
+              <h1 data-i18n="savedTitle">已保存的行程</h1>
+              <p class="muted" data-i18n="savedSubtitle"></p>
+            </div>
+            <input class="search-input" id="saved-search" type="search" />
+          </div>
+          <div id="saved-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav__btn is-active" data-nav="discover" type="button">
+        <span class="mobile-nav__icon">✨</span>
+        <span data-i18n="navDiscover">发现</span>
+      </button>
+      <button class="mobile-nav__btn" data-nav="planner" type="button">
+        <span class="mobile-nav__icon">🧭</span>
+        <span data-i18n="navPlanner">AI 规划</span>
+      </button>
+      <button class="mobile-nav__btn" data-nav="itinerary" type="button">
+        <span class="mobile-nav__icon">🗓️</span>
+        <span data-i18n="navItinerary">行程</span>
+      </button>
+      <button class="mobile-nav__btn" data-nav="saved" type="button">
+        <span class="mobile-nav__icon">💾</span>
+        <span data-i18n="navSaved">已保存</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Share Modal -->
+  <div class="modal-backdrop" id="share-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <div class="modal-head">
+        <h2 id="share-modal-title" data-i18n="shareModalTitle">分享行程摘要</h2>
+        <button class="btn btn--ghost btn--sm" id="share-close-btn" type="button" data-i18n="closeBtn">关闭</button>
+      </div>
+      <textarea class="share-preview" id="share-preview-text" rows="12" readonly></textarea>
+      <div class="modal-actions">
+        <button class="btn btn--primary" id="share-copy-btn" type="button" data-i18n="shareCopyBtn">复制纯文本摘要</button>
+        <button class="btn btn--secondary" id="share-publish-btn" type="button" data-i18n="sharePublishBtn">生成 Anna
+          公开网页链接</button>
+      </div>
+      <div class="share-link-result" id="share-link-result" hidden></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+
+</html>

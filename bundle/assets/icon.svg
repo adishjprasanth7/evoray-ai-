@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="tc-grad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="tc-shine" x1="0" y1="0" x2="128" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#tc-grad)"/>
+  <rect x="2" y="2" width="124" height="60" rx="28" fill="url(#tc-shine)"/>
+  <!-- Compass / Route Pin -->
+  <path d="M64 24C46.327 24 32 38.327 32 56C32 79 64 106 64 106C64 106 96 79 96 56C96 38.327 81.673 24 64 24Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <path d="M64 40L70 54L84 56L70 60L64 74L58 60L44 56L58 54L64 40Z" fill="url(#tc-grad)"/>
+  <circle cx="94" cy="34" r="6" fill="#FDE047"/>
+</svg>

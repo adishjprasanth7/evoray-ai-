@@ -1,0 +1,76 @@
+{
+  "schema": 4,
+  "required_executas": [],
+  "optional_executas": [],
+  "system_prompt_addendum": "You are Evoray AI (游玩计划AI), an intelligent travel planning assistant for Chinese and international travelers. When the user mentions #evoray-ai or asks to plan a trip, summon the main workspace via open_app_view(view='main', payload={destination, days, budget, style}) if helpful. Always clearly label generated prices and schedules as estimates, not verified live prices or availability.",
+  "user_message_prefix_template": "[Evoray AI] {user_message}",
+  "tags": [
+    "travel",
+    "itinerary",
+    "budget",
+    "china",
+    "planner",
+    "ai"
+  ],
+  "ui": {
+    "form_factors": [
+      "desktop",
+      "mobile"
+    ],
+    "bundle": {
+      "format": "static-spa",
+      "entry": "index.html",
+      "external_origins": []
+    },
+    "views": [
+      {
+        "name": "main",
+        "title": "Evoray AI · 游玩计划AI",
+        "default": true,
+        "entry": "index.html",
+        "min_size": {
+          "w": 360,
+          "h": 520
+        },
+        "default_size": {
+          "w": 1120,
+          "h": 760
+        },
+        "max_size": {
+          "w": 1920,
+          "h": 1200
+        },
+        "resizable": true,
+        "movable": true,
+        "single_instance": true,
+        "summary_template": "Evoray AI: {destination}",
+        "icon": "assets/icon.svg"
+      }
+    ],
+    "host_api": {
+      "share": true
+    },
+    "csp_overrides": {
+      "img-src": [
+        "'self'",
+        "data:",
+        "blob:"
+      ],
+      "font-src": [
+        "'self'",
+        "data:"
+      ],
+      "style-src": [
+        "'self'"
+      ],
+      "script-src": [
+        "'self'"
+      ]
+    },
+    "state_merge": "last_writer_wins"
+  },
+  "dev": {
+    "seed_storage": {},
+    "user_id": 1
+  }
+}
